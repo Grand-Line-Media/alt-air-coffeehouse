@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alt-Air Coffeehouse · Grand Junction, CO</title>
+  <meta name="description" content="Alt-Air Coffeehouse — Grand Junction's hidden gem. Scratch-made coffee, breakfast burritos, and baked goods at 2405 Patterson Rd. Rated 4.9 stars." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5EDD8;
+      --espresso: #2C1A0E;
+      --caramel: #B5722A;
+      --warm-white: #FBF6EC;
+      --bark: #5C3317;
+      --mist: #E8DFC8;
+      --text-dark: #1A100A;
+      --text-mid: #5C4033;
+      --text-light: #8B6B54;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--text-dark);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: var(--espresso);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--cream);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+    .nav-logo span {
+      display: block;
+      font-size: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--caramel);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+    }
+    .nav-links a {
+      color: var(--mist);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--caramel); }
+    .nav-cta {
+      background: var(--caramel);
+      color: var(--warm-white);
+      padding: 10px 24px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--bark); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 90vh;
+      background: var(--espresso);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 80px 80px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(181,114,42,0.15);
+      border: 0.5px solid var(--caramel);
+      color: var(--caramel);
+      padding: 6px 14px;
+      border-radius: 2px;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 28px;
+      width: fit-content;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--caramel);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 64px;
+      line-height: 1.08;
+      color: var(--cream);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      color: var(--caramel);
+      font-style: italic;
+    }
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--mist);
+      max-width: 400px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      opacity: 0.85;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--caramel);
+      color: var(--warm-white);
+      padding: 14px 30px;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--bark); }
+    .btn-ghost {
+      color: var(--cream);
+      font-size: 14px;
+      text-decoration: none;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    .btn-ghost:hover { opacity: 1; }
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: #1A0D05;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Coffee illustration */
+    .coffee-scene {
+      position: relative;
+      width: 280px;
+      height: 300px;
+    }
+    .steam-wrap {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+    .steam-line {
+      width: 2px;
+      border-radius: 2px;
+      background: rgba(245,237,216,0.2);
+      animation: steamRise 2.5s ease-in-out infinite;
+    }
+    .s1 { height: 28px; animation-delay: 0s; }
+    .s2 { height: 20px; animation-delay: 0.5s; }
+    .s3 { height: 32px; animation-delay: 0.2s; }
+    .s4 { height: 22px; animation-delay: 0.7s; }
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(0); }
+      40% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-36px); }
+    }
+    .cup-handle {
+      width: 42px;
+      height: 66px;
+      border: 11px solid var(--cream);
+      border-radius: 0 28px 28px 0;
+      border-left: none;
+      position: absolute;
+      bottom: 100px;
+      right: 34px;
+    }
+    .cup-body {
+      width: 180px;
+      height: 200px;
+      background: var(--cream);
+      border-radius: 8px 8px 28px 28px;
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      overflow: hidden;
+    }
+    .cup-coffee-fill {
+      position: absolute;
+      top: 18px;
+      left: 8px;
+      right: 8px;
+      height: 130px;
+      background: #3A1A08;
+      border-radius: 4px 4px 20px 20px;
+    }
+    .cup-foam {
+      position: absolute;
+      top: 18px;
+      left: 8px;
+      right: 8px;
+      height: 28px;
+      background: #C0956A;
+      border-radius: 4px;
+    }
+    .latte-art-svg {
+      position: absolute;
+      top: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 60px;
+      opacity: 0.55;
+    }
+    .saucer {
+      width: 220px;
+      height: 18px;
+      background: var(--mist);
+      border-radius: 50%;
+      position: absolute;
+      bottom: 38px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      right: 40px;
+      display: flex;
+      gap: 16px;
+    }
+    .hero-stat {
+      background: rgba(245,237,216,0.07);
+      border: 0.5px solid rgba(245,237,216,0.12);
+      padding: 14px 18px;
+      border-radius: 4px;
+      flex: 1;
+    }
+    .stat-n {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--cream);
+      line-height: 1;
+    }
+    .stat-l {
+      font-size: 10px;
+      color: var(--caramel);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .about-left {
+      padding: 90px 60px 90px 80px;
+      background: var(--cream);
+    }
+    .about-right {
+      padding: 90px 80px 90px 60px;
+      background: var(--espresso);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--espresso);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .section-title.light { color: var(--cream); }
+    .section-body {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text-mid);
+      max-width: 480px;
+    }
+    .section-body.light {
+      color: var(--mist);
+      opacity: 0.85;
+    }
+    .features {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 0.5px solid rgba(245,237,216,0.1);
+    }
+    .feature:last-child { border-bottom: none; }
+    .feature-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(181,114,42,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .fi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--caramel); }
+    .feature-text {
+      font-size: 14px;
+      color: var(--mist);
+      line-height: 1.55;
+      opacity: 0.85;
+    }
+    .feature-text strong {
+      font-weight: 500;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 15px;
+    }
+
+    /* ── MENU ── */
+    .menu-section {
+      padding: 90px 80px;
+      background: var(--warm-white);
+    }
+    .menu-header { margin-bottom: 48px; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .menu-card {
+      background: var(--cream);
+      padding: 32px 28px;
+      transition: background 0.2s;
+    }
+    .menu-card:hover { background: var(--mist); }
+    .menu-card-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--espresso);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .mc-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--caramel); }
+    .menu-cat {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .menu-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .menu-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-mid);
+    }
+    .menu-price {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--bark);
+    }
+
+    /* ── REVIEWS ── */
+    .reviews {
+      background: var(--espresso);
+      padding: 90px 80px;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .review-card {
+      background: rgba(245,237,216,0.06);
+      border: 0.5px solid rgba(245,237,216,0.12);
+      padding: 28px 24px;
+      border-radius: 4px;
+    }
+    .stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .star {
+      width: 12px;
+      height: 12px;
+      background: var(--caramel);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+    .review-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--mist);
+      margin-bottom: 18px;
+      opacity: 0.85;
+      font-style: italic;
+    }
+    .review-author {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--caramel);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── INFO BAR ── */
+    .info-bar {
+      background: var(--caramel);
+      padding: 0 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .info-item {
+      padding: 36px 0;
+      border-right: 0.5px solid rgba(255,255,255,0.2);
+      padding-right: 40px;
+      padding-left: 20px;
+    }
+    .info-item:first-child { padding-left: 0; }
+    .info-item:last-child { border-right: none; }
+    .info-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .info-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: #FBF6EC;
+      line-height: 1.6;
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: var(--cream);
+      padding: 100px 80px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 48px;
+    }
+    .cta-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+    .cta-body {
+      font-size: 16px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 480px;
+    }
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .btn-dark {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 14px 32px;
+      border-radius: 2px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-dark:hover { background: var(--bark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--bark);
+      border: 0.5px solid var(--bark);
+      padding: 13px 32px;
+      border-radius: 2px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--bark); color: var(--cream); }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--espresso);
+      padding: 48px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 0.5px solid rgba(245,237,216,0.1);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .footer-logo span {
+      display: block;
+      font-size: 10px;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-top: 3px;
+    }
+    .footer-mid {
+      font-size: 13px;
+      color: var(--mist);
+      opacity: 0.5;
+      text-align: center;
+      line-height: 1.65;
+    }
+    .footer-right {
+      text-align: right;
+      font-size: 13px;
+      color: var(--mist);
+      opacity: 0.6;
+      line-height: 1.65;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 60px 32px; }
+      .hero-title { font-size: 44px; }
+      .hero-right { min-height: 320px; }
+      .hero-stats { position: relative; bottom: auto; left: auto; right: auto; padding: 0 32px 40px; }
+      .about { grid-template-columns: 1fr; }
+      .about-left, .about-right { padding: 60px 32px; }
+      .menu-section { padding: 60px 24px; }
+      .menu-grid { grid-template-columns: 1fr; gap: 2px; }
+      .reviews { padding: 60px 24px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .info-bar { padding: 0 24px; grid-template-columns: 1fr; }
+      .info-item { border-right: none; border-bottom: 0.5px solid rgba(255,255,255,0.2); padding: 24px 0; padding-left: 0; }
+      .info-item:last-child { border-bottom: none; }
+      .cta { grid-template-columns: 1fr; padding: 60px 24px; gap: 32px; }
+      .cta-buttons { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+      .footer { flex-direction: column; gap: 24px; padding: 40px 24px; text-align: center; }
+      .footer-right { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#" class="nav-logo">
+      Alt-Air
+      <span>Coffeehouse · Grand Junction</span>
+    </a>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a class="nav-cta" href="https://maps.app.goo.gl/fhRfao6vdAc2Q6cW7" target="_blank" rel="noopener">Get Directions</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Grand Junction's Hidden Gem
+      </div>
+      <h1 class="hero-title">
+        Coffee crafted<br>with <em>soul.</em>
+      </h1>
+      <p class="hero-sub">
+        A beloved coffeehouse on Patterson Road, where every cup is pulled with care and every guest is welcomed like family.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#menu">See Our Menu</a>
+        <a class="btn-ghost" href="https://maps.app.goo.gl/fhRfao6vdAc2Q6cW7" target="_blank" rel="noopener">Find us on the map →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <!-- Coffee illustration -->
+      <div class="coffee-scene">
+        <div class="steam-wrap">
+          <div class="steam-line s1"></div>
+          <div class="steam-line s2"></div>
+          <div class="steam-line s3"></div>
+          <div class="steam-line s4"></div>
+        </div>
+        <div class="cup-handle"></div>
+        <div class="cup-body">
+          <div class="cup-coffee-fill"></div>
+          <div class="cup-foam"></div>
+          <svg class="latte-art-svg" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="40" cy="30" rx="34" ry="24" fill="none" stroke="#E8C89A" stroke-width="1.5"/>
+            <path d="M16 30 Q30 16 40 30 Q50 44 64 30" fill="none" stroke="#E8C89A" stroke-width="1.5"/>
+            <path d="M20 36 Q33 25 40 32 Q47 39 60 28" fill="none" stroke="#E8C89A" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="saucer"></div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="stat-n">4.9 ★</div>
+          <div class="stat-l">Google Rating</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-n">#11</div>
+          <div class="stat-l">Café in GJ</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-n">6:30 AM</div>
+          <div class="stat-l">Opens Daily</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-left">
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title">More than coffee — it's community</h2>
+      <p class="section-body">
+        Alt-Air Coffeehouse started as a mobile coffeehouse with one mission: serve exceptional coffee with even more exceptional warmth. Owner Rachel crafts everything from scratch — from signature lattes to fresh-baked treats — making every visit feel like home.
+      </p>
+    </div>
+    <div class="about-right">
+      <p class="section-eyebrow">What sets us apart</p>
+      <h2 class="section-title light" style="font-size: 28px; margin-bottom: 10px;">Made with intention,<br>served with love</h2>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon"><div class="fi-dot"></div></div>
+          <div class="feature-text">
+            <strong>Scratch-made everything</strong>
+            Every baked good, every burrito, every sauce — made fresh, in-house, daily.
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><div class="fi-dot"></div></div>
+          <div class="feature-text">
+            <strong>Locally rooted</strong>
+            A Grand Junction original, built by and for this community.
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><div class="fi-dot"></div></div>
+          <div class="feature-text">
+            <strong>Drive-through & walk-up</strong>
+            Quick service without cutting corners on quality.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="menu-header">
+      <p class="section-eyebrow">What We Serve</p>
+      <h2 class="section-title">Signature sips & bites</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-icon"><div class="mc-dot"></div></div>
+        <div class="menu-cat">Signature Latte</div>
+        <div class="menu-name">Honey Cinnamon Oat Latte</div>
+        <div class="menu-desc">Iced oat milk latte with wildflower honey and a cinnamon dusting. Smooth, light, and dangerously drinkable.</div>
+        <div class="menu-price">From $6</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-icon"><div class="mc-dot"></div></div>
+        <div class="menu-cat">Signature Latte</div>
+        <div class="menu-name">Brown Sugar Oat Iced Latte</div>
+        <div class="menu-desc">Rich cold espresso meets oat milk and brown sugar syrup. A daily ritual for our regulars.</div>
+        <div class="menu-price">From $6</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-icon"><div class="mc-dot"></div></div>
+        <div class="menu-cat">Classic Favorite</div>
+        <div class="menu-name">Caramel Macchiato</div>
+        <div class="menu-desc">Velvety espresso layered with steamed milk and buttery caramel. Absolutely delicious, every time.</div>
+        <div class="menu-price">From $5.50</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-icon"><div class="mc-dot"></div></div>
+        <div class="menu-cat">Morning Food</div>
+        <div class="menu-name">Breakfast Burrito</div>
+        <div class="menu-desc">The best burrito you'll ever have — perfectly balanced eggs, cheese, and filling. Veggie option available.</div>
+        <div class="menu-price">From $9</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-icon"><div class="mc-dot"></div></div>
+        <div class="menu-cat">Fresh Baked</div>
+        <div class="menu-name">Quiche & Savory Bakes</div>
+        <div class="menu-desc">Scratch-made quiche, muffins, and seasonal savory pastries. Pairs perfectly with your morning coffee.</div>
+        <div class="menu-price">From $5</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-icon"><div class="mc-dot"></div></div>
+        <div class="menu-cat">Sweet Treat</div>
+        <div class="menu-name">Thin Mint Brownie</div>
+        <div class="menu-desc">The treat that keeps guests coming back. Dense, fudgy, and kissed with mint. A local legend.</div>
+        <div class="menu-price">From $4</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews">
+    <p class="section-eyebrow">What Guests Say</p>
+    <h2 class="section-title light">People are talking</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">
+          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+        </div>
+        <p class="review-text">"The staff treated me as if I was family. I got a caramel macchiato — absolutely delicious. Even after sitting in my car for hours, the chai was still top-notch!"</p>
+        <div class="review-author">— Verified Google Review</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">
+          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+        </div>
+        <p class="review-text">"This is the BEST burrito I've ever had. So perfectly balanced — no single ingredient felt too much or too little. Just perfect! I'm still smiling hours later."</p>
+        <div class="review-author">— Verified Google Review</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">
+          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+        </div>
+        <p class="review-text">"Rachel was so incredibly friendly and the food was absolutely delicious. The quiche was my personal favorite. We'll definitely be back every time we're in town!"</p>
+        <div class="review-author">— Verified Wanderlog Review</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO BAR -->
+  <div class="info-bar" id="visit">
+    <div class="info-item">
+      <div class="info-label">Address</div>
+      <div class="info-value">2405 Patterson Rd<br>Grand Junction, CO 81505</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Hours</div>
+      <div class="info-value">Mon–Sat: 6:30 AM – 3:00 PM<br>Sunday: 8:00 AM – 3:00 PM</div>
+    </div>
+    <div class="info-item" style="padding-left: 40px;">
+      <div class="info-label">Phone</div>
+      <div class="info-value">(970) 275-5653</div>
+      <div class="info-label" style="margin-top: 14px;">Service</div>
+      <div class="info-value">Drive-Through Available</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div>
+      <p class="section-eyebrow">Come Say Hello</p>
+      <h2 class="cta-title">Your morning deserves better</h2>
+      <p class="cta-body">Stop in, drive through, or just come for the vibes. We're here early so you start your day right.</p>
+    </div>
+    <div class="cta-buttons">
+      <a class="btn-dark" href="https://maps.app.goo.gl/fhRfao6vdAc2Q6cW7" target="_blank" rel="noopener">Get Directions</a>
+      <a class="btn-outline" href="#menu">See Full Menu</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">
+      Alt-Air
+      <span>Coffeehouse · Est. Grand Junction, CO</span>
+    </div>
+    <div class="footer-mid">
+      2405 Patterson Rd · Grand Junction, CO 81505<br>
+      (970) 275-5653
+    </div>
+    <div class="footer-right">
+      Rated 4.9 ★ on Google<br>
+      #11 café in Grand Junction
+    </div>
+  </footer>
+
+</body>
+</html>
